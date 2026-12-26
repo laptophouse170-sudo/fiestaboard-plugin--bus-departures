@@ -1,0 +1,83 @@
+{
+  "id": "bus_departures",
+  "name": "Bus Departures",
+  "version": "1.0.0",
+  "description": "Next three buses from your stop",
+  "author": "Bob",
+  "icon": "bus",
+  "category": "transit",
+  "documentation": "README.md",
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "title": "TransportAPI app ID"
+      },
+      "app_key": {
+        "type": "string",
+        "title": "TransportAPI app key",
+        "ui:widget": "password"
+      },
+      "stop_code": {
+        "type": "string",
+        "title": "Stop code",
+        "default": "6090309"
+      },
+      "start_time": {
+        "type": "string",
+        "title": "Check from (HH:MM)",
+        "default": "07:00"
+      },
+      "end_time": {
+        "type": "string",
+        "title": "Check until (HH:MM)",
+        "default": "09:00"
+      },
+      "check_minutes": {
+        "type": "integer",
+        "title": "Minutes between checks",
+        "default": 5,
+        "minimum": 1
+      },
+      "refresh_seconds": {
+        "type": "integer",
+        "title": "Board refresh (seconds)",
+        "default": 60,
+        "minimum": 30
+      },
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled",
+        "default": false
+      }
+    },
+    "required": [
+      "app_id",
+      "app_key",
+      "stop_code"
+    ]
+  },
+  "variables": {
+    "simple": {
+      "bus_1": {
+        "description": "Bus 1",
+        "type": "string",
+        "max_length": 15,
+        "example": "15 0712 Glasgow"
+      },
+      "bus_2": {
+        "description": "Bus 2",
+        "type": "string",
+        "max_length": 15,
+        "example": "15 0712 Glasgow"
+      },
+      "bus_3": {
+        "description": "Bus 3",
+        "type": "string",
+        "max_length": 15,
+        "example": "15 0712 Glasgow"
+      }
+    }
+  }
+}
