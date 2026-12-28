@@ -41,7 +41,12 @@ class BusDeparturesPlugin(PluginBase):
         end = self.config.get("end_time") or "09:00"
         clock = now.strftime("%H:%M")
         if not start <= clock < end:
-            return self._result([], f"BUSES FROM {start}")
+            blank = {}
+            for number, (_, routes) in enumerate(wanted, 1):
+                for suffix in ("", "_next"):
+                    blank.update({f"service_{number}{suffix}_route": routes[0],
+                                  f"service_{number}{suffix}_time": "----", f"service_{number}{suffix}_mins": ""})
+            return self._result([f"{routes[0]} ----" for _, routes in wanted], "", blank)
 
         if c["day"] != now.date():
             c.update(day=now.date(), calls=0, at=0, stops={})
@@ -58,8 +63,8 @@ class BusDeparturesPlugin(PluginBase):
                 self._fetch(stop)
 
         today = (str(now.date()), clock)
-        first, later = [], []
-        for stop, routes in wanted:
+        first, later, extra = [], [], {}
+        for number, (stop, routes) in enumerate(wanted, 1):
             found = []
             for bus in c["stops"][stop]["buses"]:
                 line = str(bus.get("line_name") or bus.get("line") or "")
@@ -67,18 +72,26 @@ class BusDeparturesPlugin(PluginBase):
                 day = bus.get("expected_departure_date") or bus.get("date") or today[0]
                 if line.strip().upper() not in routes or not due or (day, due) < today:
                     continue
-                text = f"{line} {due.replace(':', '')} {bus.get('direction', '')}"
-                found.append(((day, due), text[:15].rstrip()))
+                text = f"{line} {due.replace(':', '')}"
+                found.append(((day, due), text[:15].rstrip(), line))
             found.sort()
-            first.append(found[0][1] if found else f"{'/'.join(routes)} NONE LISTED"[:15])
+            for n, suffix in ((0, ""), (1, "_next")):
+                name = f"service_{number}{suffix}"
+                extra.update({f"{name}_route": routes[0], f"{name}_time": "----", f"{name}_mins": ""})
+                if len(found) > n:
+                    (day, due), _, line = found[n]
+                    when = datetime.strptime(f"{day} {due}", "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo)
+                    extra.update({f"{name}_route": line, f"{name}_time": due.replace(":", ""),
+                                  f"{name}_mins": str(int((when - now).total_seconds() // 60))})
+            first.append(found[0][:2] if found else (None, f"{routes[0]} ----"))
             later += found[1:]
 
         # A fixed line for each service, then whichever of the two comes next.
-        lines = first + [text for _, text in sorted(later)[:1]]
+        lines = [item[1] for item in first] + [item[1] for item in sorted(later)[:1]]
         errors = [c["stops"][s]["error"] for s in stops if c["stops"][s]["error"]]
         if errors and not any(c["stops"][s]["buses"] for s in stops):
             return PluginResult(available=False, error=errors[0])
-        return self._result(lines, "NO BUSES LISTED")
+        return self._result(lines, "NO BUSES LISTED", extra)
 
     def _fetch(self, stop: str) -> None:
         c = self._cache
@@ -99,10 +112,11 @@ class BusDeparturesPlugin(PluginBase):
         except (requests.RequestException, ValueError):
             entry["error"] = "Cannot reach TransportAPI"
 
-    def _result(self, buses: List[str], empty: str) -> PluginResult:
+    def _result(self, buses: List[str], empty: str, extra: Dict[str, str] = None) -> PluginResult:
         lines = buses or [empty]
         lines = lines + [""] * (3 - len(lines))
         data = {f"bus_{i + 1}": lines[i] for i in range(3)}
+        data.update(extra or {})
         return PluginResult(available=True, data=data, formatted_lines=lines)
 
 

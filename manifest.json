@@ -1,7 +1,7 @@
 {
   "id": "bus_departures",
   "name": "Bus Departures",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "Two bus services, each from its own stop",
   "author": "Bob",
   "icon": "bus",
@@ -21,19 +21,23 @@
       },
       "stop_1": {
         "type": "string",
-        "title": "Service 1: stop ATCO code"
+        "title": "Service 1: stop ATCO code",
+        "default": "6090305"
       },
       "route_1": {
         "type": "string",
-        "title": "Service 1: route number(s), e.g. 4, 4A"
+        "title": "Service 1: route number(s), e.g. 4, 4A",
+        "default": "15"
       },
       "stop_2": {
         "type": "string",
-        "title": "Service 2: stop ATCO code"
+        "title": "Service 2: stop ATCO code",
+        "default": "6090309"
       },
       "route_2": {
         "type": "string",
-        "title": "Service 2: route number(s), e.g. 4, 4A"
+        "title": "Service 2: route number(s), e.g. 4, 4A",
+        "default": "4, 4A"
       },
       "start_time": {
         "type": "string",
@@ -77,20 +81,92 @@
       "bus_1": {
         "description": "Next service 1 bus",
         "type": "string",
-        "max_length": 15,
-        "example": "15 0712 Glasgow"
+        "max_length": 7,
+        "example": "15 0712"
       },
       "bus_2": {
         "description": "Next service 2 bus",
         "type": "string",
-        "max_length": 15,
-        "example": "15 0712 Glasgow"
+        "max_length": 7,
+        "example": "15 0712"
       },
       "bus_3": {
         "description": "Following bus",
         "type": "string",
-        "max_length": 15,
-        "example": "15 0712 Glasgow"
+        "max_length": 7,
+        "example": "15 0712"
+      },
+      "service_1_route": {
+        "description": "Service 1 route",
+        "type": "string",
+        "max_length": 4,
+        "example": "15"
+      },
+      "service_1_time": {
+        "description": "Service 1 time",
+        "type": "string",
+        "max_length": 4,
+        "example": "0712"
+      },
+      "service_1_mins": {
+        "description": "Service 1 mins",
+        "type": "string",
+        "max_length": 3,
+        "example": "6"
+      },
+      "service_1_next_route": {
+        "description": "Service 1 following route",
+        "type": "string",
+        "max_length": 4,
+        "example": "15"
+      },
+      "service_1_next_time": {
+        "description": "Service 1 following time",
+        "type": "string",
+        "max_length": 4,
+        "example": "0712"
+      },
+      "service_1_next_mins": {
+        "description": "Service 1 following mins",
+        "type": "string",
+        "max_length": 3,
+        "example": "6"
+      },
+      "service_2_route": {
+        "description": "Service 2 route",
+        "type": "string",
+        "max_length": 4,
+        "example": "15"
+      },
+      "service_2_time": {
+        "description": "Service 2 time",
+        "type": "string",
+        "max_length": 4,
+        "example": "0712"
+      },
+      "service_2_mins": {
+        "description": "Service 2 mins",
+        "type": "string",
+        "max_length": 3,
+        "example": "6"
+      },
+      "service_2_next_route": {
+        "description": "Service 2 following route",
+        "type": "string",
+        "max_length": 4,
+        "example": "15"
+      },
+      "service_2_next_time": {
+        "description": "Service 2 following time",
+        "type": "string",
+        "max_length": 4,
+        "example": "0712"
+      },
+      "service_2_next_mins": {
+        "description": "Service 2 following mins",
+        "type": "string",
+        "max_length": 3,
+        "example": "6"
       }
     }
   }
