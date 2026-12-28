@@ -1,8 +1,8 @@
 {
   "id": "bus_departures",
   "name": "Bus Departures",
-  "version": "1.0.0",
-  "description": "Next three buses from your stop",
+  "version": "1.2.0",
+  "description": "Two bus services, each from its own stop",
   "author": "Bob",
   "icon": "bus",
   "category": "transit",
@@ -19,10 +19,21 @@
         "title": "TransportAPI app key",
         "ui:widget": "password"
       },
-      "stop_code": {
+      "stop_1": {
         "type": "string",
-        "title": "Stop code",
-        "default": "6090309"
+        "title": "Service 1: stop ATCO code"
+      },
+      "route_1": {
+        "type": "string",
+        "title": "Service 1: route number(s), e.g. 4, 4A"
+      },
+      "stop_2": {
+        "type": "string",
+        "title": "Service 2: stop ATCO code"
+      },
+      "route_2": {
+        "type": "string",
+        "title": "Service 2: route number(s), e.g. 4, 4A"
       },
       "start_time": {
         "type": "string",
@@ -55,25 +66,28 @@
     "required": [
       "app_id",
       "app_key",
-      "stop_code"
+      "stop_1",
+      "route_1",
+      "stop_2",
+      "route_2"
     ]
   },
   "variables": {
     "simple": {
       "bus_1": {
-        "description": "Bus 1",
+        "description": "Next service 1 bus",
         "type": "string",
         "max_length": 15,
         "example": "15 0712 Glasgow"
       },
       "bus_2": {
-        "description": "Bus 2",
+        "description": "Next service 2 bus",
         "type": "string",
         "max_length": 15,
         "example": "15 0712 Glasgow"
       },
       "bus_3": {
-        "description": "Bus 3",
+        "description": "Following bus",
         "type": "string",
         "max_length": 15,
         "example": "15 0712 Glasgow"
